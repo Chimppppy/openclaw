@@ -145,6 +145,13 @@ export type AppViewState = {
   logsLevelFilters: Record<LogLevel, boolean>;
   logsAutoFollow: boolean;
   logsTruncated: boolean;
+  guardrails: Array<import("./controllers/guardrails").GuardrailPlugin>;
+  guardrailsLoading: boolean;
+  selectedGuardrail: import("./controllers/guardrails").GuardrailDetail | null;
+  guardrailLoading: boolean;
+  guardrailLogs: Array<import("./controllers/guardrails").GuardrailLogEntry>;
+  guardrailLogsLoading: boolean;
+  guardrailsError: string | null;
   client: GatewayBrowserClient | null;
   connect: () => void;
   setTab: (tab: Tab) => void;

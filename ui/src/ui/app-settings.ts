@@ -211,6 +211,11 @@ export async function refreshActiveTab(host: SettingsHost) {
     await loadLogs(host as unknown as OpenClawApp, { reset: true });
     scheduleLogsScroll(host as unknown as Parameters<typeof scheduleLogsScroll>[0], true);
   }
+  if (host.tab === "guardrails") {
+    const app = host as unknown as OpenClawApp;
+    await app.loadGuardrails();
+    await app.loadGuardrailLogs();
+  }
 }
 
 export function inferBasePath() {

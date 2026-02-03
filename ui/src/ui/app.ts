@@ -244,6 +244,14 @@ export class OpenClawApp extends LitElement {
   @state() logsAutoFollow = true;
   @state() logsTruncated = false;
   @state() logsCursor: number | null = null;
+
+  @state() guardrails: Array<import("./controllers/guardrails").GuardrailPlugin> = [];
+  @state() guardrailsLoading = false;
+  @state() selectedGuardrail: import("./controllers/guardrails").GuardrailDetail | null = null;
+  @state() guardrailLoading = false;
+  @state() guardrailLogs: Array<import("./controllers/guardrails").GuardrailLogEntry> = [];
+  @state() guardrailLogsLoading = false;
+  @state() guardrailsError: string | null = null;
   @state() logsLastFetchAt: number | null = null;
   @state() logsLimit = 500;
   @state() logsMaxBytes = 250_000;
@@ -487,6 +495,63 @@ export class OpenClawApp extends LitElement {
     const newRatio = Math.max(0.4, Math.min(0.7, ratio));
     this.splitRatio = newRatio;
     this.applySettings({ ...this.settings, splitRatio: newRatio });
+  }
+
+  async loadGuardrails() {
+    if (!this.client || !this.connected) {
+      return;
+    }
+    const { loadGuardrails: loadGuardrailsInternal } = await import("./controllers/guardrails");
+    await loadGuardrailsInternal({
+      client: this.client,
+      connected: this.connected,
+      guardrails: this.guardrails,
+      guardrailsLoading: this.guardrailsLoading,
+      selectedGuardrail: this.selectedGuardrail,
+      guardrailLoading: this.guardrailLoading,
+      logs: this.guardrailLogs,
+      logsLoading: this.guardrailLogsLoading,
+      lastError: this.guardrailsError,
+    } as import("./controllers/guardrails").GuardrailsState);
+  }
+
+  async loadGuardrail(id: string) {
+    if (!this.client || !this.connected) {
+      return;
+    }
+    const { loadGuardrail: loadGuardrailInternal } = await import("./controllers/guardrails");
+    await loadGuardrailInternal(
+      {
+        client: this.client,
+        connected: this.connected,
+        guardrails: this.guardrails,
+        guardrailsLoading: this.guardrailsLoading,
+        selectedGuardrail: this.selectedGuardrail,
+        guardrailLoading: this.guardrailLoading,
+        logs: this.guardrailLogs,
+        logsLoading: this.guardrailLogsLoading,
+        lastError: this.guardrailsError,
+      } as import("./controllers/guardrails").GuardrailsState,
+      id,
+    );
+  }
+
+  async loadGuardrailLogs() {
+    if (!this.client || !this.connected) {
+      return;
+    }
+    const { loadGuardrailLogs: loadGuardrailLogsInternal } = await import("./controllers/guardrails");
+    await loadGuardrailLogsInternal({
+      client: this.client,
+      connected: this.connected,
+      guardrails: this.guardrails,
+      guardrailsLoading: this.guardrailsLoading,
+      selectedGuardrail: this.selectedGuardrail,
+      guardrailLoading: this.guardrailLoading,
+      logs: this.guardrailLogs,
+      logsLoading: this.guardrailLogsLoading,
+      lastError: this.guardrailsError,
+    } as import("./controllers/guardrails").GuardrailsState);
   }
 
   render() {

@@ -60,6 +60,7 @@ import { renderNodes } from "./views/nodes";
 import { renderOverview } from "./views/overview";
 import { renderSessions } from "./views/sessions";
 import { renderSkills } from "./views/skills";
+import { renderGuardrails } from "./views/guardrails";
 
 const AVATAR_DATA_RE = /^data:/i;
 const AVATAR_HTTP_RE = /^https?:\/\//i;
@@ -576,6 +577,23 @@ export function renderApp(state: AppViewState) {
                 onRefresh: () => loadLogs(state, { reset: true }),
                 onExport: (lines, label) => state.exportLogs(lines, label),
                 onScroll: (event) => state.handleLogsScroll(event),
+              })
+            : nothing
+        }
+
+        ${
+          state.tab === "guardrails"
+            ? renderGuardrails({
+                guardrails: state.guardrails,
+                guardrailsLoading: state.guardrailsLoading,
+                selectedGuardrail: state.selectedGuardrail,
+                guardrailLoading: state.guardrailLoading,
+                logs: state.guardrailLogs,
+                logsLoading: state.guardrailLogsLoading,
+                lastError: state.guardrailsError,
+                onGuardrailSelect: (id) => state.loadGuardrail(id),
+                onRefresh: () => state.loadGuardrails(),
+                onLoadLogs: () => state.loadGuardrailLogs(),
               })
             : nothing
         }

@@ -7,7 +7,7 @@ export const TAB_GROUPS = [
     tabs: ["overview", "channels", "instances", "sessions", "cron"],
   },
   { label: "Agent", tabs: ["skills", "nodes"] },
-  { label: "Settings", tabs: ["config", "debug", "logs"] },
+  { label: "Settings", tabs: ["config", "debug", "logs", "guardrails"] },
 ] as const;
 
 export type Tab =
@@ -21,7 +21,8 @@ export type Tab =
   | "chat"
   | "config"
   | "debug"
-  | "logs";
+  | "logs"
+  | "guardrails";
 
 const TAB_PATHS: Record<Tab, string> = {
   overview: "/overview",
@@ -35,6 +36,7 @@ const TAB_PATHS: Record<Tab, string> = {
   config: "/config",
   debug: "/debug",
   logs: "/logs",
+  guardrails: "/guardrails",
 };
 
 const PATH_TO_TAB = new Map(Object.entries(TAB_PATHS).map(([tab, path]) => [path, tab as Tab]));
@@ -142,6 +144,8 @@ export function iconForTab(tab: Tab): IconName {
       return "bug";
     case "logs":
       return "scrollText";
+    case "guardrails":
+      return "shield";
     default:
       return "folder";
   }
@@ -171,6 +175,8 @@ export function titleForTab(tab: Tab) {
       return "Debug";
     case "logs":
       return "Logs";
+    case "guardrails":
+      return "Guardrails";
     default:
       return "Control";
   }
@@ -200,6 +206,8 @@ export function subtitleForTab(tab: Tab) {
       return "Gateway snapshots, events, and manual RPC calls.";
     case "logs":
       return "Live tail of the gateway file logs.";
+    case "guardrails":
+      return "Observe and configure guardrail plugins and decisions.";
     default:
       return "";
   }
