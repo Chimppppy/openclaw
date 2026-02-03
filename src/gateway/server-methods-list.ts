@@ -82,6 +82,9 @@ const BASE_METHODS = [
   "chat.history",
   "chat.abort",
   "chat.send",
+  "guardrails.list",
+  "guardrails.get",
+  "guardrails.logs",
 ];
 
 export function listGatewayMethods(): string[] {
